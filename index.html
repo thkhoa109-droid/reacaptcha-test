@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+
+<body>
+
+<form id="form">
+
+<input type="text" placeholder="Username" required>
+
+<div class="g-recaptcha" data-sitekey="6Lc_EIssAAAAAPMa93PRZTXP_Ry0yqSfKD_CYrq4"></div>
+
+<br>
+<button type="submit">Submit</button>
+
+</form>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+
+    var response = grecaptcha.getResponse();
+
+    if(response.length === 0){
+        alert("Vui lòng xác nhận I'm not a robot!");
+        e.preventDefault();
+    }
+
+});
+</script>
+
+</body>
+</html>
